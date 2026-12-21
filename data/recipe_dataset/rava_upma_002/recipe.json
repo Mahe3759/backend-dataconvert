@@ -1,0 +1,425 @@
+{
+  "recipe_id": "rava_upma_002",
+  "slug": "rava_upma",
+  "name": "Rava Upma",
+  "category": "South Indian breakfast / vegetarian",
+  "status": "verified",
+  "text_approved": true,
+  "total_time_seconds": 660,
+  "total_time_formatted": "11m",
+  "total_steps": 7,
+  "total_ingredients": 7,
+  "expected_images": 21,
+  "source_document": "source_documents/Rava_Upma_Recipe.docx",
+  "source_sheets": {
+    "avoid": {
+      "path": "source_sheets/avoid_sheet.png",
+      "width": 8192,
+      "height": 8192,
+      "cols": 3,
+      "rows": 3
+    },
+    "goal": {
+      "path": "source_sheets/goal_sheet.png",
+      "width": 5016,
+      "height": 5016,
+      "cols": 3,
+      "rows": 3
+    },
+    "original": {
+      "path": "source_sheets/original_sheet.png",
+      "width": 5016,
+      "height": 5016,
+      "cols": 3,
+      "rows": 3
+    }
+  },
+  "ingredients": [
+    {
+      "name": "Rava (semolina)",
+      "quantity": "1",
+      "unit": "cup"
+    },
+    {
+      "name": "Oil or ghee",
+      "quantity": "2",
+      "unit": "tbsp"
+    },
+    {
+      "name": "Mustard seeds",
+      "quantity": "½",
+      "unit": "tsp"
+    },
+    {
+      "name": "Urad dal",
+      "quantity": "1",
+      "unit": "tsp"
+    },
+    {
+      "name": "Chana dal",
+      "quantity": "1",
+      "unit": "tsp"
+    },
+    {
+      "name": "Cashews (optional)",
+      "quantity": "8–10",
+      "unit": ""
+    },
+    {
+      "name": "Coriander, chopped",
+      "quantity": "2",
+      "unit": "tbsp"
+    }
+  ],
+  "steps": [
+    {
+      "step_id": "rava_upma_002_step_01",
+      "step_number": 1,
+      "title": "Roast the rava",
+      "duration_seconds": 240,
+      "duration_formatted": "4m",
+      "goal": "Develop a light aroma and prevent a sticky texture.",
+      "avoid": "Browning or burning the rava.",
+      "original_process": "Dry-roast 1 cup of rava on low to medium heat for 4–5 minutes, stirring continuously. Transfer it to a bowl.",
+      "images": {
+        "goal": {
+          "path": "goal/step_01.jpg",
+          "width": 1572,
+          "height": 1572,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.01,
+            "y": 0.01,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        },
+        "avoid": {
+          "path": "avoid/step_01.jpg",
+          "width": 2566,
+          "height": 2566,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.01,
+            "y": 0.01,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        },
+        "original": {
+          "path": "original/step_01.jpg",
+          "width": 1572,
+          "height": 1572,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.01,
+            "y": 0.01,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        }
+      }
+    },
+    {
+      "step_id": "rava_upma_002_step_02",
+      "step_number": 2,
+      "title": "Prepare the tempering",
+      "duration_seconds": 0,
+      "duration_formatted": "0s",
+      "goal": "Bring out the flavours of the spices and dals.",
+      "avoid": "Burning the mustard seeds or dals.",
+      "original_process": "Heat 2 tbsp oil or ghee. Add mustard seeds and let them splutter. Add urad dal, chana dal and optional cashews; fry until lightly golden.\nCooking steps (continued)",
+      "images": {
+        "goal": {
+          "path": "goal/step_02.jpg",
+          "width": 1572,
+          "height": 1572,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.3433,
+            "y": 0.01,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        },
+        "avoid": {
+          "path": "avoid/step_02.jpg",
+          "width": 2567,
+          "height": 2566,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.3433,
+            "y": 0.01,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        },
+        "original": {
+          "path": "original/step_02.jpg",
+          "width": 1572,
+          "height": 1572,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.3433,
+            "y": 0.01,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        }
+      }
+    },
+    {
+      "step_id": "rava_upma_002_step_03",
+      "step_number": 3,
+      "title": "Sauté the aromatics",
+      "duration_seconds": 120,
+      "duration_formatted": "2m",
+      "goal": "Soften the onion and release the flavours.",
+      "avoid": "Overcooking or burning the onion and curry leaves.",
+      "original_process": "Add green chillies, ginger and curry leaves carefully. Add the chopped onion and sauté on medium heat for 2–3 minutes until soft.",
+      "images": {
+        "goal": {
+          "path": "goal/step_03.jpg",
+          "width": 1572,
+          "height": 1572,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.6767,
+            "y": 0.01,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        },
+        "avoid": {
+          "path": "avoid/step_03.jpg",
+          "width": 2566,
+          "height": 2566,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.6767,
+            "y": 0.01,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        },
+        "original": {
+          "path": "original/step_03.jpg",
+          "width": 1572,
+          "height": 1572,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.6767,
+            "y": 0.01,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        }
+      }
+    },
+    {
+      "step_id": "rava_upma_002_step_04",
+      "step_number": 4,
+      "title": "Boil the water",
+      "duration_seconds": 0,
+      "duration_formatted": "0s",
+      "goal": "Create a hot, seasoned base for cooking the rava.",
+      "avoid": "Adding rava before the water reaches a boil.",
+      "original_process": "Pour in 2½ cups of water, add salt, stir and bring to a rolling boil.",
+      "images": {
+        "goal": {
+          "path": "goal/step_04.jpg",
+          "width": 1572,
+          "height": 1572,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.01,
+            "y": 0.3433,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        },
+        "avoid": {
+          "path": "avoid/step_04.jpg",
+          "width": 2566,
+          "height": 2567,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.01,
+            "y": 0.3433,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        },
+        "original": {
+          "path": "original/step_04.jpg",
+          "width": 1572,
+          "height": 1572,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.01,
+            "y": 0.3433,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        }
+      }
+    },
+    {
+      "step_id": "rava_upma_002_step_05",
+      "step_number": 5,
+      "title": "Add the roasted rava",
+      "duration_seconds": 0,
+      "duration_formatted": "0s",
+      "goal": "Mix the rava evenly without forming lumps.",
+      "avoid": "Pouring all the rava into the water at once.",
+      "original_process": "Reduce the heat to low. Slowly sprinkle in the roasted rava while stirring continuously with a spoon.",
+      "images": {
+        "goal": {
+          "path": "goal/step_05.jpg",
+          "width": 1572,
+          "height": 1572,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.3433,
+            "y": 0.3433,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        },
+        "avoid": {
+          "path": "avoid/step_05.jpg",
+          "width": 2567,
+          "height": 2567,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.3433,
+            "y": 0.3433,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        },
+        "original": {
+          "path": "original/step_05.jpg",
+          "width": 1572,
+          "height": 1572,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.3433,
+            "y": 0.3433,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        }
+      }
+    },
+    {
+      "step_id": "rava_upma_002_step_06",
+      "step_number": 6,
+      "title": "Cook and rest",
+      "duration_seconds": 300,
+      "duration_formatted": "5m",
+      "goal": "Allow the rava to absorb the water and become soft.",
+      "avoid": "Cooking on high heat or leaving the pan unattended.",
+      "original_process": "Cover and cook on low heat for 3–5 minutes, until the water is absorbed. Turn off the heat and let it rest, covered, for 2 minutes.",
+      "images": {
+        "goal": {
+          "path": "goal/step_06.jpg",
+          "width": 1572,
+          "height": 1572,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.6767,
+            "y": 0.3433,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        },
+        "avoid": {
+          "path": "avoid/step_06.jpg",
+          "width": 2566,
+          "height": 2567,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.6767,
+            "y": 0.3433,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        },
+        "original": {
+          "path": "original/step_06.jpg",
+          "width": 1572,
+          "height": 1572,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.6767,
+            "y": 0.3433,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        }
+      }
+    },
+    {
+      "step_id": "rava_upma_002_step_07",
+      "step_number": 7,
+      "title": "Garnish and serve",
+      "duration_seconds": 0,
+      "duration_formatted": "0s",
+      "goal": "Finish the upma with a fresh, balanced flavour.",
+      "avoid": "Adding too much lemon juice or stirring aggressively.",
+      "original_process": "Fluff gently with a spoon. Add chopped coriander and optional lemon juice. Mix lightly and serve hot.",
+      "images": {
+        "goal": {
+          "path": "goal/step_07.jpg",
+          "width": 1572,
+          "height": 1572,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.01,
+            "y": 0.6767,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        },
+        "avoid": {
+          "path": "avoid/step_07.jpg",
+          "width": 2566,
+          "height": 2566,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.01,
+            "y": 0.6767,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        },
+        "original": {
+          "path": "original/step_07.jpg",
+          "width": 1572,
+          "height": 1572,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.01,
+            "y": 0.6767,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        }
+      }
+    }
+  ],
+  "verification": {
+    "id": 4,
+    "recipe_id": "rava_upma_002",
+    "text_approved": 1,
+    "ingredients_verified": 1,
+    "sheets_uploaded": 1,
+    "all_panels_mapped": 1,
+    "no_duplicates_confirmed": 1,
+    "notes": "verfied",
+    "verified_at": "2026-12-19T16:57:50.484207+00:00"
+  },
+  "created_at": "2026-12-19T16:54:49.773563+00:00",
+  "updated_at": "2026-12-19T16:57:50.484207+00:00"
+}

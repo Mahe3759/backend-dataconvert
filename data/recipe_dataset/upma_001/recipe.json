@@ -1,0 +1,546 @@
+{
+  "recipe_id": "upma_001",
+  "slug": "upma",
+  "name": "Upma",
+  "category": "Breakfast",
+  "status": "verified",
+  "text_approved": true,
+  "total_time_seconds": 1200,
+  "total_time_formatted": "20m",
+  "total_steps": 9,
+  "total_ingredients": 12,
+  "expected_images": 27,
+  "source_document": "source_documents/upma_recipe.pdf",
+  "source_sheets": {
+    "avoid": {
+      "path": "source_sheets/avoid_sheet.png",
+      "width": 1160,
+      "height": 1160,
+      "cols": 3,
+      "rows": 3
+    },
+    "goal": {
+      "path": "source_sheets/goal_sheet.png",
+      "width": 1160,
+      "height": 1160,
+      "cols": 3,
+      "rows": 3
+    },
+    "original": {
+      "path": "source_sheets/original_sheet.png",
+      "width": 1160,
+      "height": 1160,
+      "cols": 3,
+      "rows": 3
+    }
+  },
+  "ingredients": [
+    {
+      "name": "Rava (Bombay Sooji)",
+      "quantity": "1",
+      "unit": "cup"
+    },
+    {
+      "name": "Onion",
+      "quantity": "1",
+      "unit": "medium"
+    },
+    {
+      "name": "Green chilli",
+      "quantity": "2",
+      "unit": "pieces"
+    },
+    {
+      "name": "Water",
+      "quantity": "2½",
+      "unit": "cups"
+    },
+    {
+      "name": "Oil or Ghee",
+      "quantity": "2",
+      "unit": "tbsp"
+    },
+    {
+      "name": "Mustard seeds",
+      "quantity": "1",
+      "unit": "tsp"
+    },
+    {
+      "name": "Urad dal",
+      "quantity": "1",
+      "unit": "tsp"
+    },
+    {
+      "name": "Chana dal",
+      "quantity": "1",
+      "unit": "tsp"
+    },
+    {
+      "name": "Curry leaves",
+      "quantity": "8",
+      "unit": "leaves"
+    },
+    {
+      "name": "Ginger (finely chopped)",
+      "quantity": "1",
+      "unit": "tsp"
+    },
+    {
+      "name": "Salt",
+      "quantity": "1",
+      "unit": "tsp"
+    },
+    {
+      "name": "Coriander leaves",
+      "quantity": "2",
+      "unit": "tbsp"
+    }
+  ],
+  "steps": [
+    {
+      "step_id": "upma_001_step_01",
+      "step_number": 1,
+      "title": "Roast Rava",
+      "duration_seconds": 240,
+      "duration_formatted": "4m",
+      "goal": "Rava turns light golden.\nRoasted nutty aroma develops.",
+      "avoid": "Do not burn the rava.\nDo not allow dark brown colour.",
+      "original_process": "Heat a dry wide pan on low flame.\nAdd 1 cup rava.\nStir continuously for 4–5 minutes.",
+      "images": {
+        "goal": {
+          "path": "goal/step_01.jpg",
+          "width": 360,
+          "height": 360,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.017241,
+            "y": 0.017241,
+            "width": 0.310345,
+            "height": 0.310345
+          }
+        },
+        "avoid": {
+          "path": "avoid/step_01.jpg",
+          "width": 360,
+          "height": 360,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.017241,
+            "y": 0.017241,
+            "width": 0.310345,
+            "height": 0.310345
+          }
+        },
+        "original": {
+          "path": "original/step_01.jpg",
+          "width": 360,
+          "height": 360,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.017241,
+            "y": 0.017241,
+            "width": 0.310345,
+            "height": 0.310345
+          }
+        }
+      }
+    },
+    {
+      "step_id": "upma_001_step_02",
+      "step_number": 2,
+      "title": "Prep Tempering & Aromatics",
+      "duration_seconds": 0,
+      "duration_formatted": "0s",
+      "goal": "Finely chopped onions, slit chillies, and ginger ready evenly.",
+      "avoid": "Do not cut large uneven onion chunks.",
+      "original_process": "Dice onion finely.\nSlit green chillies lengthwise.\nChop ginger and measure dals.",
+      "images": {
+        "goal": {
+          "path": "goal/step_02.jpg",
+          "width": 360,
+          "height": 360,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.344828,
+            "y": 0.017241,
+            "width": 0.310345,
+            "height": 0.310345
+          }
+        },
+        "avoid": {
+          "path": "avoid/step_02.jpg",
+          "width": 360,
+          "height": 360,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.344828,
+            "y": 0.017241,
+            "width": 0.310345,
+            "height": 0.310345
+          }
+        },
+        "original": {
+          "path": "original/step_02.jpg",
+          "width": 360,
+          "height": 360,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.344828,
+            "y": 0.017241,
+            "width": 0.310345,
+            "height": 0.310345
+          }
+        }
+      }
+    },
+    {
+      "step_id": "upma_001_step_03",
+      "step_number": 3,
+      "title": "Heat Oil & Crackle Mustard",
+      "duration_seconds": 0,
+      "duration_formatted": "0s",
+      "goal": "Mustard seeds pop briskly without smoking oil.",
+      "avoid": "Do not overheat oil until smoking.\nDo not leave seeds unpopped.",
+      "original_process": "Heat 2 tbsp oil or ghee in kadai.\nAdd 1 tsp mustard seeds and let them crackle.",
+      "images": {
+        "goal": {
+          "path": "goal/step_03.jpg",
+          "width": 360,
+          "height": 360,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.672414,
+            "y": 0.017241,
+            "width": 0.310345,
+            "height": 0.310345
+          }
+        },
+        "avoid": {
+          "path": "avoid/step_03.jpg",
+          "width": 360,
+          "height": 360,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.672414,
+            "y": 0.017241,
+            "width": 0.310345,
+            "height": 0.310345
+          }
+        },
+        "original": {
+          "path": "original/step_03.jpg",
+          "width": 360,
+          "height": 360,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.672414,
+            "y": 0.017241,
+            "width": 0.310345,
+            "height": 0.310345
+          }
+        }
+      }
+    },
+    {
+      "step_id": "upma_001_step_04",
+      "step_number": 4,
+      "title": "Toast Dals & Curry Leaves",
+      "duration_seconds": 30,
+      "duration_formatted": "30s",
+      "goal": "Urad and chana dal turn crisp golden; curry leaves turn aromatic.",
+      "avoid": "Do not blacken the dals.",
+      "original_process": "Add urad dal, chana dal, ginger, green chillies, and curry leaves.\nStir for 30 seconds.",
+      "images": {
+        "goal": {
+          "path": "goal/step_04.jpg",
+          "width": 360,
+          "height": 360,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.017241,
+            "y": 0.344828,
+            "width": 0.310345,
+            "height": 0.310345
+          }
+        },
+        "avoid": {
+          "path": "avoid/step_04.jpg",
+          "width": 360,
+          "height": 360,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.017241,
+            "y": 0.344828,
+            "width": 0.310345,
+            "height": 0.310345
+          }
+        },
+        "original": {
+          "path": "original/step_04.jpg",
+          "width": 360,
+          "height": 360,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.017241,
+            "y": 0.344828,
+            "width": 0.310345,
+            "height": 0.310345
+          }
+        }
+      }
+    },
+    {
+      "step_id": "upma_001_step_05",
+      "step_number": 5,
+      "title": "Saute Onions",
+      "duration_seconds": 120,
+      "duration_formatted": "2m",
+      "goal": "Onions turn soft and translucent.",
+      "avoid": "Do not brown or caramelize onions deeply.",
+      "original_process": "Add chopped onions and a pinch of salt.\nSaute on medium heat for 2–3 minutes.",
+      "images": {
+        "goal": {
+          "path": "goal/step_05.jpg",
+          "width": 360,
+          "height": 360,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.344828,
+            "y": 0.344828,
+            "width": 0.310345,
+            "height": 0.310345
+          }
+        },
+        "avoid": {
+          "path": "avoid/step_05.jpg",
+          "width": 360,
+          "height": 360,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.344828,
+            "y": 0.344828,
+            "width": 0.310345,
+            "height": 0.310345
+          }
+        },
+        "original": {
+          "path": "original/step_05.jpg",
+          "width": 360,
+          "height": 360,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.344828,
+            "y": 0.344828,
+            "width": 0.310345,
+            "height": 0.310345
+          }
+        }
+      }
+    },
+    {
+      "step_id": "upma_001_step_06",
+      "step_number": 6,
+      "title": "Boil Seasoned Water",
+      "duration_seconds": 0,
+      "duration_formatted": "0s",
+      "goal": "Water reaches a steady rolling boil with dissolved salt.",
+      "avoid": "Do not add rava to lukewarm water.",
+      "original_process": "Pour 2½ cups water into the pan.\nAdd remaining salt and bring to a rolling boil.",
+      "images": {
+        "goal": {
+          "path": "goal/step_06.jpg",
+          "width": 360,
+          "height": 360,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.672414,
+            "y": 0.344828,
+            "width": 0.310345,
+            "height": 0.310345
+          }
+        },
+        "avoid": {
+          "path": "avoid/step_06.jpg",
+          "width": 360,
+          "height": 360,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.672414,
+            "y": 0.344828,
+            "width": 0.310345,
+            "height": 0.310345
+          }
+        },
+        "original": {
+          "path": "original/step_06.jpg",
+          "width": 360,
+          "height": 360,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.672414,
+            "y": 0.344828,
+            "width": 0.310345,
+            "height": 0.310345
+          }
+        }
+      }
+    },
+    {
+      "step_id": "upma_001_step_07",
+      "step_number": 7,
+      "title": "Stream in Roasted Rava",
+      "duration_seconds": 0,
+      "duration_formatted": "0s",
+      "goal": "Rava disperses smoothly with zero lumps.",
+      "avoid": "Do not dump all rava at once.\nDo not stop stirring.",
+      "original_process": "Lower flame.\nPour roasted rava in a thin steady stream while stirring continuously.",
+      "images": {
+        "goal": {
+          "path": "goal/step_07.jpg",
+          "width": 360,
+          "height": 360,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.017241,
+            "y": 0.672414,
+            "width": 0.310345,
+            "height": 0.310345
+          }
+        },
+        "avoid": {
+          "path": "avoid/step_07.jpg",
+          "width": 360,
+          "height": 360,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.017241,
+            "y": 0.672414,
+            "width": 0.310345,
+            "height": 0.310345
+          }
+        },
+        "original": {
+          "path": "original/step_07.jpg",
+          "width": 360,
+          "height": 360,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.017241,
+            "y": 0.672414,
+            "width": 0.310345,
+            "height": 0.310345
+          }
+        }
+      }
+    },
+    {
+      "step_id": "upma_001_step_08",
+      "step_number": 8,
+      "title": "Steam Until Fluffy",
+      "duration_seconds": 240,
+      "duration_formatted": "4m",
+      "goal": "Moisture absorbed; grains remain soft, moist, and separate.",
+      "avoid": "Do not over-dry into a hard block or leave watery.",
+      "original_process": "Cover with a lid and cook on low heat for 2–3 minutes.\nTurn off heat and rest 2 minutes.",
+      "images": {
+        "goal": {
+          "path": "goal/step_08.jpg",
+          "width": 360,
+          "height": 360,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.344828,
+            "y": 0.672414,
+            "width": 0.310345,
+            "height": 0.310345
+          }
+        },
+        "avoid": {
+          "path": "avoid/step_08.jpg",
+          "width": 360,
+          "height": 360,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.344828,
+            "y": 0.672414,
+            "width": 0.310345,
+            "height": 0.310345
+          }
+        },
+        "original": {
+          "path": "original/step_08.jpg",
+          "width": 360,
+          "height": 360,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.344828,
+            "y": 0.672414,
+            "width": 0.310345,
+            "height": 0.310345
+          }
+        }
+      }
+    },
+    {
+      "step_id": "upma_001_step_09",
+      "step_number": 9,
+      "title": "Garnish & Serve",
+      "duration_seconds": 0,
+      "duration_formatted": "0s",
+      "goal": "Fluffy upma finished with fresh coriander and warm ghee shine.",
+      "avoid": "Do not mash the grains while fluffing.",
+      "original_process": "Fluff gently with a fork.\nGarnish with chopped coriander leaves and serve hot.",
+      "images": {
+        "goal": {
+          "path": "goal/step_09.jpg",
+          "width": 360,
+          "height": 360,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.672414,
+            "y": 0.672414,
+            "width": 0.310345,
+            "height": 0.310345
+          }
+        },
+        "avoid": {
+          "path": "avoid/step_09.jpg",
+          "width": 360,
+          "height": 360,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.672414,
+            "y": 0.672414,
+            "width": 0.310345,
+            "height": 0.310345
+          }
+        },
+        "original": {
+          "path": "original/step_09.jpg",
+          "width": 360,
+          "height": 360,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.672414,
+            "y": 0.672414,
+            "width": 0.310345,
+            "height": 0.310345
+          }
+        }
+      }
+    }
+  ],
+  "verification": {
+    "id": 1,
+    "recipe_id": "upma_001",
+    "text_approved": 1,
+    "ingredients_verified": 1,
+    "sheets_uploaded": 1,
+    "all_panels_mapped": 1,
+    "no_duplicates_confirmed": 1,
+    "notes": "Seeded verified 9-step Upma dataset (27 images).",
+    "verified_at": "2026-12-19T16:43:40.086879+00:00"
+  },
+  "created_at": "2026-12-19T16:43:40.074172+00:00",
+  "updated_at": "2026-12-19T16:43:40.074172+00:00"
+}

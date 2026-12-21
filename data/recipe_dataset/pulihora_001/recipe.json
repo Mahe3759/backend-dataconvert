@@ -1,0 +1,561 @@
+{
+  "recipe_id": "pulihora_001",
+  "slug": "pulihora",
+  "name": "Pulihora",
+  "category": "Rice Dishes",
+  "status": "verified",
+  "text_approved": true,
+  "total_time_seconds": 3300,
+  "total_time_formatted": "55m",
+  "total_steps": 9,
+  "total_ingredients": 15,
+  "expected_images": 27,
+  "source_document": "source_documents/Pulihora_Recipe_9_Steps.docx",
+  "source_sheets": {
+    "avoid": {
+      "path": "source_sheets/avoid_sheet.png",
+      "width": 1632,
+      "height": 1632,
+      "cols": 3,
+      "rows": 3
+    },
+    "goal": {
+      "path": "source_sheets/goal_sheet.png",
+      "width": 1632,
+      "height": 1632,
+      "cols": 3,
+      "rows": 3
+    },
+    "original": {
+      "path": "source_sheets/original_sheet.png",
+      "width": 1632,
+      "height": 1632,
+      "cols": 3,
+      "rows": 3
+    }
+  },
+  "ingredients": [
+    {
+      "name": "Raw white rice",
+      "quantity": "2",
+      "unit": "cups"
+    },
+    {
+      "name": "Water (for rice)",
+      "quantity": "4",
+      "unit": "cups"
+    },
+    {
+      "name": "Tamarind",
+      "quantity": "35",
+      "unit": "g"
+    },
+    {
+      "name": "Warm water (for tamarind)",
+      "quantity": "0.5",
+      "unit": "cup"
+    },
+    {
+      "name": "Oil",
+      "quantity": "3",
+      "unit": "tbsp"
+    },
+    {
+      "name": "Peanuts",
+      "quantity": "0.25",
+      "unit": "cup"
+    },
+    {
+      "name": "Chana dal",
+      "quantity": "1",
+      "unit": "tbsp"
+    },
+    {
+      "name": "Urad dal",
+      "quantity": "1",
+      "unit": "tsp"
+    },
+    {
+      "name": "Mustard seeds",
+      "quantity": "1",
+      "unit": "tsp"
+    },
+    {
+      "name": "Dried red chillies",
+      "quantity": "3",
+      "unit": "pieces"
+    },
+    {
+      "name": "Green chillies",
+      "quantity": "2",
+      "unit": "pieces"
+    },
+    {
+      "name": "Curry leaves",
+      "quantity": "12",
+      "unit": "leaves"
+    },
+    {
+      "name": "Turmeric powder",
+      "quantity": "0.5",
+      "unit": "tsp"
+    },
+    {
+      "name": "Asafoetida (hing)",
+      "quantity": "0.25",
+      "unit": "tsp"
+    },
+    {
+      "name": "Salt",
+      "quantity": "1.5",
+      "unit": "tsp"
+    }
+  ],
+  "steps": [
+    {
+      "step_id": "pulihora_001_step_01",
+      "step_number": 1,
+      "title": "Soak Tamarind and Wash Rice",
+      "duration_seconds": 600,
+      "duration_formatted": "10m",
+      "goal": "Soft tamarind in warm water and clean, drained rice.",
+      "avoid": "Do not use dirty rice or leave seeds in the extracted pulp.",
+      "original_process": "Soak tamarind in the warm water for 10 minutes.\nRinse the rice in fresh water until mostly clear and drain.",
+      "images": {
+        "goal": {
+          "path": "goal/step_01.jpg",
+          "width": 512,
+          "height": 512,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.01,
+            "y": 0.01,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        },
+        "avoid": {
+          "path": "avoid/step_01.jpg",
+          "width": 512,
+          "height": 512,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.01,
+            "y": 0.01,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        },
+        "original": {
+          "path": "original/step_01.jpg",
+          "width": 512,
+          "height": 512,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.01,
+            "y": 0.01,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        }
+      }
+    },
+    {
+      "step_id": "pulihora_001_step_02",
+      "step_number": 2,
+      "title": "Cook the Rice",
+      "duration_seconds": 1080,
+      "duration_formatted": "18m",
+      "goal": "Tender rice with separate grains.",
+      "avoid": "Do not overcook the rice or stir it repeatedly.",
+      "original_process": "Bring the rice and 4 cups of water to a boil in a covered pot.\nReduce the heat and simmer until the water is absorbed and the rice is tender.",
+      "images": {
+        "goal": {
+          "path": "goal/step_02.jpg",
+          "width": 512,
+          "height": 512,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.3433,
+            "y": 0.01,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        },
+        "avoid": {
+          "path": "avoid/step_02.jpg",
+          "width": 512,
+          "height": 512,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.3433,
+            "y": 0.01,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        },
+        "original": {
+          "path": "original/step_02.jpg",
+          "width": 512,
+          "height": 512,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.3433,
+            "y": 0.01,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        }
+      }
+    },
+    {
+      "step_id": "pulihora_001_step_03",
+      "step_number": 3,
+      "title": "Spread and Cool the Rice",
+      "duration_seconds": 300,
+      "duration_formatted": "5m",
+      "goal": "Fluffy rice spread in an even layer without clumps.",
+      "avoid": "Do not mash the hot rice or leave it in a deep pile.",
+      "original_process": "Transfer the cooked rice to a wide plate or tray.\nGently spread it out and allow excess steam to escape.",
+      "images": {
+        "goal": {
+          "path": "goal/step_03.jpg",
+          "width": 512,
+          "height": 512,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.6767,
+            "y": 0.01,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        },
+        "avoid": {
+          "path": "avoid/step_03.jpg",
+          "width": 512,
+          "height": 512,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.6767,
+            "y": 0.01,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        },
+        "original": {
+          "path": "original/step_03.jpg",
+          "width": 512,
+          "height": 512,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.6767,
+            "y": 0.01,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        }
+      }
+    },
+    {
+      "step_id": "pulihora_001_step_04",
+      "step_number": 4,
+      "title": "Extract Tamarind Pulp",
+      "duration_seconds": 120,
+      "duration_formatted": "2m",
+      "goal": "Smooth, thick tamarind extract without seeds or fibres.",
+      "avoid": "Do not add seeds, coarse fibres or excessive water.",
+      "original_process": "Squeeze the softened tamarind in its soaking water.\nStrain the extract into a bowl and discard the seeds and fibres.",
+      "images": {
+        "goal": {
+          "path": "goal/step_04.jpg",
+          "width": 512,
+          "height": 512,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.01,
+            "y": 0.3433,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        },
+        "avoid": {
+          "path": "avoid/step_04.jpg",
+          "width": 512,
+          "height": 512,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.01,
+            "y": 0.3433,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        },
+        "original": {
+          "path": "original/step_04.jpg",
+          "width": 512,
+          "height": 512,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.01,
+            "y": 0.3433,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        }
+      }
+    },
+    {
+      "step_id": "pulihora_001_step_05",
+      "step_number": 5,
+      "title": "Fry Peanuts and Lentils",
+      "duration_seconds": 240,
+      "duration_formatted": "4m",
+      "goal": "Crisp peanuts and golden chana dal and urad dal.",
+      "avoid": "Do not fry on high heat or let the lentils turn dark.",
+      "original_process": "Heat the oil on medium-low heat and fry the peanuts until lightly golden.\nAdd chana dal and urad dal and stir until golden.",
+      "images": {
+        "goal": {
+          "path": "goal/step_05.jpg",
+          "width": 512,
+          "height": 512,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.3433,
+            "y": 0.3433,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        },
+        "avoid": {
+          "path": "avoid/step_05.jpg",
+          "width": 512,
+          "height": 512,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.3433,
+            "y": 0.3433,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        },
+        "original": {
+          "path": "original/step_05.jpg",
+          "width": 512,
+          "height": 512,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.3433,
+            "y": 0.3433,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        }
+      }
+    },
+    {
+      "step_id": "pulihora_001_step_06",
+      "step_number": 6,
+      "title": "Prepare the Tempering",
+      "duration_seconds": 120,
+      "duration_formatted": "2m",
+      "goal": "Popped mustard seeds, aromatic chillies and crisp curry leaves.",
+      "avoid": "Do not let the spices burn or add wet leaves to hot oil.",
+      "original_process": "Add mustard seeds to the pan and allow them to splutter.\nAdd dried red chillies, slit green chillies, dry curry leaves and asafoetida; stir briefly.",
+      "images": {
+        "goal": {
+          "path": "goal/step_06.jpg",
+          "width": 512,
+          "height": 512,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.6767,
+            "y": 0.3433,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        },
+        "avoid": {
+          "path": "avoid/step_06.jpg",
+          "width": 512,
+          "height": 512,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.6767,
+            "y": 0.3433,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        },
+        "original": {
+          "path": "original/step_06.jpg",
+          "width": 512,
+          "height": 512,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.6767,
+            "y": 0.3433,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        }
+      }
+    },
+    {
+      "step_id": "pulihora_001_step_07",
+      "step_number": 7,
+      "title": "Cook the Tamarind Mixture",
+      "duration_seconds": 360,
+      "duration_formatted": "6m",
+      "goal": "Thick, tangy tamarind paste with a yellow-brown colour.",
+      "avoid": "Do not leave the mixture watery or allow it to stick and burn.",
+      "original_process": "Reduce the heat and carefully add the tamarind extract, turmeric and salt.\nSimmer, stirring frequently, until the raw smell disappears and the mixture thickens.",
+      "images": {
+        "goal": {
+          "path": "goal/step_07.jpg",
+          "width": 512,
+          "height": 512,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.01,
+            "y": 0.6767,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        },
+        "avoid": {
+          "path": "avoid/step_07.jpg",
+          "width": 512,
+          "height": 512,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.01,
+            "y": 0.6767,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        },
+        "original": {
+          "path": "original/step_07.jpg",
+          "width": 512,
+          "height": 512,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.01,
+            "y": 0.6767,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        }
+      }
+    },
+    {
+      "step_id": "pulihora_001_step_08",
+      "step_number": 8,
+      "title": "Mix the Tamarind Paste with Rice",
+      "duration_seconds": 180,
+      "duration_formatted": "3m",
+      "goal": "Rice evenly coated with the yellow-brown tamarind seasoning.",
+      "avoid": "Do not crush the rice grains or leave pockets of concentrated paste.",
+      "original_process": "Pour the cooked tamarind mixture and tempering over the cooled rice.\nFold gently until the grains are evenly coated; taste and adjust salt if needed.",
+      "images": {
+        "goal": {
+          "path": "goal/step_08.jpg",
+          "width": 512,
+          "height": 512,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.3433,
+            "y": 0.6767,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        },
+        "avoid": {
+          "path": "avoid/step_08.jpg",
+          "width": 512,
+          "height": 512,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.3433,
+            "y": 0.6767,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        },
+        "original": {
+          "path": "original/step_08.jpg",
+          "width": 512,
+          "height": 512,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.3433,
+            "y": 0.6767,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        }
+      }
+    },
+    {
+      "step_id": "pulihora_001_step_09",
+      "step_number": 9,
+      "title": "Rest and Serve",
+      "duration_seconds": 300,
+      "duration_formatted": "5m",
+      "goal": "Flavourful pulihora with separate grains and crunchy peanuts.",
+      "avoid": "Do not leave the cooked rice at room temperature for a prolonged period.",
+      "original_process": "Allow the pulihora to rest for 5 minutes so the seasoning spreads evenly.\nServe warm or at room temperature immediately.",
+      "images": {
+        "goal": {
+          "path": "goal/step_09.jpg",
+          "width": 512,
+          "height": 512,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.6767,
+            "y": 0.6767,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        },
+        "avoid": {
+          "path": "avoid/step_09.jpg",
+          "width": 512,
+          "height": 512,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.6767,
+            "y": 0.6767,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        },
+        "original": {
+          "path": "original/step_09.jpg",
+          "width": 512,
+          "height": 512,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.6767,
+            "y": 0.6767,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        }
+      }
+    }
+  ],
+  "verification": {
+    "id": 6,
+    "recipe_id": "pulihora_001",
+    "text_approved": 1,
+    "ingredients_verified": 1,
+    "sheets_uploaded": 1,
+    "all_panels_mapped": 1,
+    "no_duplicates_confirmed": 1,
+    "notes": "done",
+    "verified_at": "2026-12-19T17:20:16.727566+00:00"
+  },
+  "created_at": "2026-12-19T17:11:07.270988+00:00",
+  "updated_at": "2026-12-19T17:20:16.727566+00:00"
+}

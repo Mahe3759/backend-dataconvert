@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+python-multipart
+pymupdf
+python-docx
+pillow
+opencv-python-headless
+numpy
+pytesseract
+pydantic
+pytest
+httpx

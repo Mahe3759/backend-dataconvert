@@ -1,0 +1,11 @@
+.git/
+.gitignore
+.venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+tests/
+data/recipe_dataset/**/_exports/
+data/recipe_dataset/**/*.zip
+.env

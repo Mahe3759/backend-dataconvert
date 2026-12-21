@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.DS_Store
+Thumbs.db
+
+# Exclude large on-demand generated export ZIPs (>100 MB on GitHub);
+# keep recipe_studio.db, recipe.json, source_documents, source_sheets, and step crops!
+data/recipe_dataset/**/_exports/
+data/recipe_dataset/**/*.zip
