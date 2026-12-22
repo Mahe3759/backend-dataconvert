@@ -251,10 +251,30 @@ def test_word_table_without_heading_and_structured_text_prompt(client: TestClien
         assert "Flattened Rice (Poha)" in by_cat["text_structure"]
         assert "Time: 2m" in by_cat["text_structure"]
         assert "2m" in by_cat["goal"]
+        assert "MASTER IMAGE QUALITY" in by_cat["goal"]
+        assert "Exact Dish & Dataset Version Lock" in by_cat["goal"]
+        assert "STRICT 2D SCALING" in by_cat["goal"]
+        assert "[Row 1, Col 1]" in by_cat["goal"]
+        assert "NEGATIVE PROMPT" in by_cat["goal"]
 
-        tpl = client.get("/api/prompts/word-template?step_count=15").json()
+        prompts_ind = client.get(
+            f"/api/recipes/{rid}/prompts?regenerate=true&quality_tier=ultra_hd&generation_mode=individual_panels"
+        ).json()
+        by_cat_ind = {p["category"]: p["prompt_text"] for p in prompts_ind["prompts"]}
+        assert "Ultra-HD" in by_cat_ind["goal"]
+        assert "Individual Panels" in by_cat_ind["goal"]
+
+        tpl = client.get(
+            "/api/prompts/word-template?step_count=15&dish_name=Vegetable%20Rava%20Upma&servings=4&cuisine=South%20Indian"
+        ).json()
         assert "15 STEPS" in tpl["prompt_text"]
         assert "Total Panels: 45" in tpl["prompt_text"]
+        assert "STRICT SCALING & COUNT LOCK" in tpl["prompt_text"]
+        assert "NO TRAILING IMAGE NOTES" in tpl["prompt_text"]
+        assert "EXACTLY 15 steps numbered Step 01 through Step 15" in tpl["prompt_text"]
+        assert "Vegetable Rava Upma" in tpl["prompt_text"]
+        assert "South Indian" in tpl["prompt_text"]
+        assert "Servings: 4" in tpl["prompt_text"]
     finally:
         client.delete(f"/api/recipes/{rid}")
 
@@ -451,18 +471,28 @@ def test_two_sheets_missing_step5_duplicate_and_remap_workflow(client: TestClien
         assert verify_ok.status_code == 200
         assert verify_ok.json()["status"] == "verified"
 
-        # Export JSON & ZIP
+        # Export JSON, Visual PDF, Visual Word, & Complete ZIP
         json_res = client.get(f"/api/recipes/{rid}/export/json")
         assert json_res.status_code == 200
         exported = json.loads(json_res.content.decode("utf-8"))
         assert exported["total_steps"] == 9
         assert exported["expected_images"] == 27
 
+        pdf_res = client.get(f"/api/recipes/{rid}/export/pdf")
+        assert pdf_res.status_code == 200
+        assert pdf_res.content[:4] == b"%PDF"
+
+        docx_res = client.get(f"/api/recipes/{rid}/export/docx")
+        assert docx_res.status_code == 200
+        assert len(docx_res.content) > 2000
+
         zip_res = client.get(f"/api/recipes/{rid}/export/zip")
         assert zip_res.status_code == 200
         zf = zipfile.ZipFile(io.BytesIO(zip_res.content))
         names = zf.namelist()
         assert any(n.endswith("recipe.json") for n in names)
+        assert any(n.endswith(f"{rid}_recipe.pdf") for n in names)
+        assert any(n.endswith(f"{rid}_recipe.docx") for n in names)
         assert any("/goal/step_01.jpg" in n for n in names)
         assert any("/avoid/step_09.jpg" in n for n in names)
         assert any("/original/step_05.jpg" in n for n in names)
@@ -544,5 +574,65 @@ def test_section_headers_and_middle_dot_never_pollute_ingredients(client: TestCl
         assert recipe["steps"][0]["title"] == "Measure the ingredients"
         assert "Cooking steps (continued)" not in recipe["steps"][0]["original_process_text"]
         assert recipe["steps"][1]["duration_seconds"] == 120
+    finally:
+        client.delete(f"/api/recipes/{rid}")
+
+
+def test_preserves_quantity_and_unit_columns_with_descriptive_text(client: TestClient, tmp_path: Path):
+    from docx import Document
+
+    docx_path = tmp_path / "potato_chips_table.docx"
+    doc = Document()
+    doc.add_paragraph("Recipe name: Crispy Potato Chips")
+    doc.add_paragraph("Total time: 25 minutes")
+    doc.add_paragraph("Ingredients:")
+
+    tbl = doc.add_table(rows=6, cols=3)
+    rows_data = [
+        ("Ingredient", "Quantity", "Unit"),
+        ("Potatoes", "4", "medium"),
+        ("Oil", "as needed", "for deep-frying"),
+        ("Salt", "½", "teaspoon, or to taste"),
+        ("Red chilli powder", "¼", "teaspoon (optional)"),
+        ("Water", "as needed", "for rinsing and soaking"),
+    ]
+    for r_idx, row_vals in enumerate(rows_data):
+        for c_idx, val in enumerate(row_vals):
+            tbl.rows[r_idx].cells[c_idx].text = val
+
+    doc.add_paragraph("Step 01 — Wash and prepare the potatoes")
+    doc.add_paragraph("Goal: Clean peeled potatoes.")
+    doc.add_paragraph("Avoid: Leaving dirt on skin.")
+    doc.add_paragraph("Original Process: Rinse thoroughly in water.")
+    doc.add_paragraph("Step 12 — Cool and store")
+    doc.add_paragraph("Time: 4 minutes")
+    doc.add_paragraph("Goal: Chips are fully cooled and remain crisp in an airtight container.")
+    doc.add_paragraph("Avoid: Avoid sealing chips while hot or storing them with moisture.")
+    doc.add_paragraph("Original Process:")
+    doc.add_paragraph("Allow the chips to cool completely in a single layer.")
+    doc.add_paragraph("Transfer to a clean, dry, airtight container once cool.")
+    doc.add_paragraph("Image-Sheet Production Notes")
+    doc.add_paragraph("Create three separate 4 × 3 image sheets using the same step order and panel numbering.")
+    doc.save(str(docx_path))
+
+    with docx_path.open("rb") as f:
+        res = client.post(
+            "/api/recipes/upload-document",
+            files={"file": (docx_path.name, f, "application/vnd.openxmlformats-officedocument.wordprocessingml.document")},
+        )
+    assert res.status_code == 200, res.text
+    recipe = res.json()
+    rid = recipe["id"]
+    try:
+        ings = {i["name"]: (i["quantity"], i["unit"]) for i in recipe["ingredients"]}
+        assert ings["Potatoes"] == ("4", "medium")
+        assert ings["Oil"] == ("as needed", "for deep-frying")
+        assert ings["Salt"] == ("½", "teaspoon, or to taste")
+        assert ings["Red chilli powder"] == ("¼", "teaspoon (optional)")
+        assert ings["Water"] == ("as needed", "for rinsing and soaking")
+        last_step = recipe["steps"][-1]
+        assert "Image-Sheet Production Notes" not in last_step["original_process_text"]
+        assert "Create three separate" not in last_step["original_process_text"]
+        assert "Transfer to a clean, dry, airtight container once cool." in last_step["original_process_text"]
     finally:
         client.delete(f"/api/recipes/{rid}")

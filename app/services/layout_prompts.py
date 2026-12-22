@@ -106,14 +106,47 @@ def compute_layout_preview(
     )
 
 
-def build_word_structure_template_prompt(step_count: int = 9) -> str:
+def build_word_structure_template_prompt(
+    step_count: int = 9,
+    dish_name: str = "<Dish Name>",
+    servings: int = 2,
+    cuisine: str = "Authentic Regional",
+) -> str:
     layout = compute_layout_preview(max(1, step_count))
+    clean_dish = (dish_name or "").strip() or "<Dish Name>"
+    clean_cuisine = (cuisine or "").strip() or "Authentic Regional"
+    empty_slots = (layout.cols * layout.rows) - layout.panels_per_sheet
+    trailing_rule = (
+        "All grid slots filled 1-to-1 (0 blank cells)."
+        if empty_slots <= 0
+        else f"Leave the last {empty_slots} trailing bottom-right slot(s) blank white."
+    )
     return (
-        f"WORD / TEXT RECIPE STRUCTURE & SCALING PROMPT ({step_count} STEPS)\n"
-        "Use this exact structure in your Word (.docx) or PDF file so all fields, ingredient table rows, "
-        "timers, and steps are recognized automatically:\n\n"
-        "Recipe name: <Dish Name>\n"
-        "Category: <Breakfast / Rice Dishes / Curry / Snack>\n"
+        f"CULINARY FLOW, TECHNIQUE & WORD / TEXT STRUCTURE PROMPT ({step_count} STEPS)\n"
+        f"Act as a master culinary instructor and recipe developer. "
+        f"Write an authentic, technically precise recipe for {clean_dish} containing STRICTLY {step_count} sequential cooking steps.\n\n"
+        "STRICT SCALING & COUNT LOCK (MANDATORY):\n"
+        f"- EXACT STEP COUNT: Output EXACTLY {step_count} steps numbered Step 01 through Step {step_count:02d}. "
+        f"Do NOT output fewer steps, do NOT exceed Step {step_count:02d}, and do NOT merge or split steps.\n"
+        f"- 1-TO-1 2D SCALING ALIGNMENT: Each step maps strictly to 1 Goal panel + 1 Avoid panel + 1 Original Process panel "
+        f"({layout.panels_per_sheet} panels/sheet, {layout.cols} columns x {layout.rows} rows, {layout.sheet_width_px}x{layout.sheet_height_px} px, "
+        f"{layout.panel_width_px}x{layout.panel_height_px} px/panel, {layout.gap_px}px gap; {layout.total_panels} total panels). {trailing_rule}\n"
+        f"- STRICT SERVING & 3-COLUMN TABLE SCALING: Format ingredients in a 3-column table (`Ingredient` | `Quantity` | `Unit`) "
+        f"scaled accurately for EXACTLY {max(1, servings)} serving(s). Keep numeric/amount in Quantity and descriptive unit/notes in Unit.\n"
+        f"- NO TRAILING IMAGE NOTES: End the document IMMEDIATELY after the final Step {step_count:02d} Original Process lines. "
+        "Do NOT add 'Image-Sheet Production Notes', image conversion text, or extra sections after the last step.\n\n"
+        "COOKING FLOW, TECHNIQUE & DETAIL REQUIREMENTS:\n"
+        f"- Cuisine Authenticity: Preserve traditional {clean_cuisine} cooking methods, ingredient order, and utensil usage.\n"
+        "- Logical Cooking Flow: Ensure smooth step-to-step progression (prep -> heat setup -> tempering/aromatics -> primary cooking -> finishing/resting) "
+        "so each step naturally continues the food state and cookware from the previous step.\n"
+        "- Culinary Technique & Heat Control: State exact techniques (dry-roast, temper/crackle, sauté until translucent, simmer covered), "
+        "utensil motions (continuous circular stirring, folding, gentle pressing), and exact flame/heat transitions.\n"
+        "- Sensory & Visual Doneness Indicators: Describe observable visual cues (exact colour shade, oil separation, steam, bubbling, texture), "
+        "aroma shifts, and exact timing windows for every step.\n\n"
+        "OUTPUT FORMAT (use this exact structure in your Word .docx or PDF file):\n"
+        f"Recipe name: {clean_dish}\n"
+        f"Category: {clean_cuisine}\n"
+        f"Servings: {max(1, servings)}\n"
         "Total time: <Total Cooking + Prep Time, e.g. 20 minutes>\n"
         f"Total steps: {step_count}\n\n"
         "2D SCALING TARGET:\n"
@@ -127,11 +160,11 @@ def build_word_structure_template_prompt(step_count: int = 9) -> str:
         f"Instructions ({step_count} steps; repeat for Step 01 through Step {step_count:02d}):\n"
         "Step 01 — <Step Title>\n"
         "Time: <Step duration, e.g. 4 minutes>\n"
-        "Goal: <Expected cooking result / expected version>\n"
-        "Avoid: <Mistakes to prevent>\n"
+        "Goal: <Expected visual result, colour, texture, aroma, and doneness indicator>\n"
+        "Avoid: <Observable technique mistakes, wrong heat/moisture issues, and safety hazards>\n"
         "Original Process:\n"
-        "<Actual cooking action line 1>\n"
-        "<Actual cooking action line 2>\n"
+        "<Heat level + exact culinary technique & utensil motion line 1>\n"
+        "<State transition from previous step + visual cooking detail line 2>\n"
     )
 
 
@@ -140,6 +173,9 @@ def generate_recipe_prompts(
     ingredients: List[Dict],
     steps: List[Dict],
     layout: LayoutPreviewResponse,
+    quality_tier: str = "hd",
+    servings: int = 2,
+    generation_mode: str = "sheet",
 ) -> Dict[str, str]:
     recipe_name = recipe["name"]
     category = recipe.get("category", "Cooking")
@@ -147,6 +183,13 @@ def generate_recipe_prompts(
     if total_time_sec == 0:
         total_time_sec = sum(int(s.get("duration_seconds") or 0) for s in steps)
     total_time_str = format_seconds_human(total_time_sec) if total_time_sec > 0 else "Not specified"
+
+    quality_map = {
+        "standard": "Standard Studio Quality (512px per panel, crisp lighting & clear textures)",
+        "hd": "HD Food Photography Quality (1024px per panel / 3072x3072 px for 3x3 sheet, ultra-sharp ingredient detail)",
+        "ultra_hd": "Ultra-HD 4K Editorial Food Photography (1536px+ per panel, studio macro food textures & natural steam)",
+    }
+    quality_desc = quality_map.get(quality_tier, quality_map["hd"])
 
     ing_summary = ", ".join(
         f"{ing['name']} ({(ing['quantity'] + ' ' + ing['unit']).strip()})".strip()
@@ -157,24 +200,63 @@ def generate_recipe_prompts(
         for ing in ingredients
     )
 
+    empty_slots = max(0, (layout.cols * layout.rows) - layout.panels_per_sheet)
+    trailing_slot_rule = (
+        "All grid slots are active (0 blank cells)."
+        if empty_slots == 0
+        else f"Leave ONLY the final {empty_slots} trailing bottom-right grid cell(s) completely plain white."
+    )
+
+    strict_scaling_block = (
+        "STRICT 2D SCALING & GRID LOCK (DO NOT DEVIATE):\n"
+        f"- Exact Sheet Canvas: {layout.sheet_width_px} x {layout.sheet_height_px} px ({layout.aspect_ratio} panel aspect ratio).\n"
+        f"- Exact Grid Geometry: {layout.cols} columns x {layout.rows} rows ({layout.panel_width_px} x {layout.panel_height_px} px per panel).\n"
+        f"- Exact Panel Count: Draw EXACTLY {layout.panels_per_sheet} food panels (Panel 01 to Panel {layout.panels_per_sheet:02d}) "
+        f"ordered strictly left-to-right, top-to-bottom. {trailing_slot_rule}\n"
+        f"- Exact Divider Margins: Separate all adjacent panels with crisp {layout.gap_px}px solid white borders so every panel crops cleanly.\n"
+        "- Strict 1-to-1 Rule: NEVER merge 2 steps into 1 panel, NEVER split 1 step across 2 panels, NEVER skip, duplicate, or reorder any step.\n"
+    )
+
     grid_desc = (
-        f"a clean {layout.cols}-column by {layout.rows}-row storyboard sheet containing exactly "
+        f"a clean {layout.cols}-column by {layout.rows}-row storyboard sheet containing EXACTLY "
         f"{layout.panels_per_sheet} separated rectangular panels ({layout.aspect_ratio} aspect ratio, "
-        f"{layout.sheet_width_px}x{layout.sheet_height_px} px target, "
-        f"{layout.panel_width_px}x{layout.panel_height_px} px per panel, {layout.gap_px}px white dividers)"
+        f"{layout.sheet_width_px}x{layout.sheet_height_px} px exact sheet, "
+        f"{layout.panel_width_px}x{layout.panel_height_px} px per panel, {layout.gap_px}px solid white dividers)"
+    )
+
+    master_image_quality_block = (
+        "MASTER IMAGE QUALITY, DISH VERSION & TECHNIQUE PROMPT:\n"
+        f"- Exact Dish & Dataset Version Lock: Every panel must accurately depict '{recipe_name}' ({category}) using ONLY "
+        f"its exact recipe ingredients ({ing_summary}) in the correct culinary form for this dataset—never substitute a different dish or preparation style.\n"
+        f"- Resolution & Style: {quality_desc}. Photorealistic culinary instructional photography.\n"
+        "- Cooking Flow & Visual Progression: Depict the exact physical transformation of ingredients step by step "
+        "(colour shift, moisture reduction, bubbling, grain/batter/dough texture, and steam) in strict chronological flow.\n"
+        "- Culinary Technique Visibility: Clearly show hand posture, utensil angle (spatula stirring, ladling, tempering, "
+        "shaping, straining), flame/heat state, and cookware depth.\n"
+        "- Consistency Identity: Keep the exact same cookware, stove/prep counter, kitchen lighting, camera angle "
+        "(45-degree overhead instructional view), and realistic human hands across every panel.\n"
+        "- Composition: Centre the active cooking zone inside each panel boundary with clean margins so no subject or utensil is clipped.\n"
+        "- NEGATIVE PROMPT: No cartoons, illustrations, plastic textures, distorted hands, extra fingers, duplicate utensils, "
+        "watermarks, logos, random text, merged panels, extra panels, wrong dish version, or unrequested ingredients.\n"
+    )
+
+    mode_banner = (
+        f"GENERATION STRATEGY (Individual Panels — {layout.panel_width_px}x{layout.panel_height_px} px each): "
+        f"Generate EXACTLY {layout.panels_per_sheet} individual {layout.aspect_ratio} panels (Panel 01 to Panel {layout.panels_per_sheet:02d}) "
+        f"and assemble into a {layout.cols}x{layout.rows} sheet ({layout.sheet_width_px}x{layout.sheet_height_px} px, {layout.gap_px}px white gap).\n"
+        if generation_mode == "individual_panels"
+        else f"GENERATION STRATEGY (Full Sheet Grid): Arrange into {grid_desc}, sequential left-to-right, top-to-bottom.\n"
     )
 
     common_rules = (
         f"Recipe Name: {recipe_name}\n"
-        f"Category: {category}\n"
+        f"Category: {category} | Servings Target: {max(1, servings)}\n"
         f"Total Recipe Time: {total_time_str}\n"
         f"Total Steps: {len(steps)} (Scaling: {layout.panels_per_sheet} panels/sheet, {layout.total_panels} total panels across 3 sheets)\n"
         f"Ingredients: {ing_summary}.\n"
-        f"Layout & Scaling: Create {grid_desc}.\n"
-        "Visual Consistency Rules: Use realistic culinary photography style, natural warm kitchen lighting, "
-        "consistent cookware and surface across every panel, clear visual separation between panels with solid "
-        "white borders so each panel can be cropped cleanly without clipping. Sequential order left-to-right, top-to-bottom. "
-        "Do not skip or duplicate any step.\n\n"
+        f"{mode_banner}\n"
+        f"{strict_scaling_block}\n"
+        f"{master_image_quality_block}\n"
     )
 
     def step_time_tag(s: Dict) -> str:
@@ -192,10 +274,16 @@ def generate_recipe_prompts(
 
     text_structure_prompt = (
         "PROMPT TYPE: STRUCTURED RECIPE TEXT & 2D SCALING SPECIFICATION\n"
+        "CULINARY ROLE: Master chef & culinary instructor documenting authentic technique, heat control, and sequential cooking flow.\n"
+        f"Servings: {max(1, servings)}\n"
         f"Recipe Name: {recipe_name}\n"
         f"Category: {category}\n"
         f"Total Time: {total_time_str}\n"
         f"Total Steps: {len(steps)}\n\n"
+        "STRICT SCALING, FLOW & TECHNIQUE RULES:\n"
+        f"- Maintain EXACTLY {len(steps)} steps (Step 01 to Step {len(steps):02d}) aligned 1-to-1 with the {layout.cols}x{layout.rows} image grids.\n"
+        "- Maintain unbroken step-to-step continuity of vessel, heat level, moisture, and texture.\n"
+        "- Detail exact culinary actions, utensil movement, timings, and observable sensory doneness cues (colour, aroma, consistency).\n\n"
         "2D SCALING & DATASET SUMMARY:\n"
         f"- Panels per sheet: {layout.panels_per_sheet} ({layout.cols} columns x {layout.rows} rows)\n"
         f"- Total image panels required: {layout.total_panels} (Goal: {len(steps)}, Avoid: {len(steps)}, Original Process: {len(steps)})\n"
@@ -208,41 +296,65 @@ def generate_recipe_prompts(
         f"{text_step_blocks}"
     )
 
+    def format_panel_list(lines: List[str]) -> str:
+        if generation_mode == "individual_panels":
+            return "\n\n".join(
+                f"--- {ln}\n"
+                f"[Exact size: {layout.panel_width_px}x{layout.panel_height_px} px ({layout.aspect_ratio}) | "
+                f"Photorealistic {quality_tier.upper()} culinary technique photo for '{recipe_name}', "
+                "continuous cookware/lighting/camera angle, clear food state transition & utensil technique, "
+                "centred subject, no watermarks/cartoons/distorted hands/random text]"
+                for ln in lines
+            )
+        return "\n".join(lines)
+
+    def step_grid_tag(idx: int) -> str:
+        r = (idx // max(1, layout.cols)) + 1
+        c = (idx % max(1, layout.cols)) + 1
+        return f"Row {r}, Col {c}"
+
+    def step_flow_hint(idx: int) -> str:
+        if idx == 0:
+            return "initial stage"
+        prev_title = steps[idx - 1]["title"]
+        return f"continuing from Step {steps[idx - 1]['step_number']:02d} ({prev_title})"
+
     goal_lines = [
-        f"Panel {s['step_number']:02d} ({s['title']}){step_time_tag(s)}: Show the ideal target cooking result (expected version) — "
-        f"{s['goal_text'].replace(chr(10), ' ')}"
-        for s in steps
+        f"Panel {s['step_number']:02d} [{step_grid_tag(idx)}] ({s['title']}){step_time_tag(s)} [{step_flow_hint(idx)}]: "
+        f"Show the exact target cooking result, colour, texture, and doneness — {s['goal_text'].replace(chr(10), ' ')}"
+        for idx, s in enumerate(steps)
     ]
     avoid_lines = [
-        f"Panel {s['step_number']:02d} ({s['title']}){step_time_tag(s)}: Show the culinary mistake to avoid — "
-        f"{s['avoid_text'].replace(chr(10), ' ')}"
-        for s in steps
+        f"Panel {s['step_number']:02d} [{step_grid_tag(idx)}] ({s['title']}){step_time_tag(s)} [{step_flow_hint(idx)}]: "
+        f"Show the observable culinary mistake and defective food texture/heat error to avoid — {s['avoid_text'].replace(chr(10), ' ')}"
+        for idx, s in enumerate(steps)
     ]
     original_lines = [
-        f"Panel {s['step_number']:02d} ({s['title']}){step_time_tag(s)}: Show the active cooking process — "
+        f"Panel {s['step_number']:02d} [{step_grid_tag(idx)}] ({s['title']}){step_time_tag(s)} [{step_flow_hint(idx)}]: "
+        f"Show the exact cooking technique in action (hand grip, utensil movement, heat/flame state, ingredient interaction) — "
         f"{s['original_process_text'].replace(chr(10), ' ')}"
-        for s in steps
+        for idx, s in enumerate(steps)
     ]
 
     goal_prompt = (
         "PROMPT TYPE: GOAL SHEET (Expected Positive Cooking Results)\n"
         + common_rules
         + "Panel-by-Panel Expected Results:\n"
-        + "\n".join(goal_lines)
+        + format_panel_list(goal_lines)
     )
 
     avoid_prompt = (
         "PROMPT TYPE: AVOID SHEET (Common Mistakes & Unwanted Results)\n"
         + common_rules
         + "Panel-by-Panel Mistakes to Depict Clearly:\n"
-        + "\n".join(avoid_lines)
+        + format_panel_list(avoid_lines)
     )
 
     original_prompt = (
         "PROMPT TYPE: ORIGINAL PROCESS SHEET (Step-by-Step Cooking Actions)\n"
         + common_rules
-        + "Panel-by-Panel Cooking Actions (include hands, utensils, ingredients, timing):\n"
-        + "\n".join(original_lines)
+        + "Panel-by-Panel Cooking Actions (include hands, utensils, ingredients, heat level, timing):\n"
+        + format_panel_list(original_lines)
     )
 
     word_three_sheets_prompt = (
@@ -259,7 +371,9 @@ def generate_recipe_prompts(
         "2. INGREDIENTS TABLE (in Word):\n"
         "| Ingredient | Quantity | Unit |\n"
         f"{ing_table_lines}\n\n"
-        "3. THREE LABELED IMAGE SHEET SECTIONS (insert each generated sheet image directly under its heading):\n"
+        "3. VISUAL QUALITY & CONSISTENCY STANDARD:\n"
+        f"{master_image_quality_block}\n"
+        "4. THREE LABELED IMAGE SHEET SECTIONS (insert each generated sheet image directly under its heading):\n"
         "--- SECTION 1 ---\n"
         "Heading: Goal Image Sheet\n"
         "[Insert Goal Sheet Image Here — "

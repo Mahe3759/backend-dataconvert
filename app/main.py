@@ -42,7 +42,10 @@ from .services.dataset_export import (
     build_recipe_json_payload,
     build_recipe_zip,
     get_recipe_folder,
+    write_recipe_docx,
     write_recipe_json,
+    write_recipe_pdf,
+    write_recipe_visual_exports,
 )
 from .services.extractor import extract_raw_text, extract_three_sheet_images_from_docx, parse_recipe_text
 from .services.image_ops import crop_and_save_panel, detect_panels_opencv, get_image_dimensions
@@ -620,10 +623,20 @@ def preview_layout(cfg: LayoutConfig):
 
 
 @app.get("/api/prompts/word-template")
-def get_word_template_prompt(step_count: int = Query(default=9, ge=1, le=100)):
+def get_word_template_prompt(
+    step_count: int = Query(default=9, ge=1, le=100),
+    dish_name: str = Query(default="<Dish Name>"),
+    servings: int = Query(default=2, ge=1, le=50),
+    cuisine: str = Query(default="Authentic Regional"),
+):
     return {
         "step_count": step_count,
-        "prompt_text": build_word_structure_template_prompt(step_count),
+        "prompt_text": build_word_structure_template_prompt(
+            step_count=step_count,
+            dish_name=dish_name,
+            servings=servings,
+            cuisine=cuisine,
+        ),
     }
 
 
@@ -636,6 +649,9 @@ def get_prompts(
     aspect_ratio: str = "1:1",
     panel_width: int = 512,
     gap_px: int = 24,
+    quality_tier: str = "hd",
+    servings: int = 2,
+    generation_mode: str = "sheet",
 ):
     now = utc_now_iso()
     with get_db() as conn:
@@ -650,7 +666,15 @@ def get_prompts(
                 panel_width=panel_width,
                 gap_px=gap_px,
             )
-            generated = generate_recipe_prompts(recipe, ingredients, steps, layout)
+            generated = generate_recipe_prompts(
+                recipe,
+                ingredients,
+                steps,
+                layout,
+                quality_tier=quality_tier,
+                servings=servings,
+                generation_mode=generation_mode,
+            )
             for cat, ptxt in generated.items():
                 conn.execute(
                     """
@@ -1127,6 +1151,7 @@ def verify_and_generate_dataset(recipe_id: str, payload: VerificationConfirmRequ
 
         bundle = _fetch_recipe_bundle(conn, recipe_id)
         write_recipe_json(*bundle)
+        write_recipe_visual_exports(*bundle)
         return _to_recipe_detail(*bundle)
 
 
@@ -1157,11 +1182,33 @@ def export_recipe_json(recipe_id: str):
         return FileResponse(json_path, filename=f"{recipe_id}_recipe.json", media_type="application/json")
 
 
+@app.get("/api/recipes/{recipe_id}/export/pdf")
+def export_recipe_pdf(recipe_id: str):
+    with get_db() as conn:
+        recipe, ingredients, steps, _, crops, _ = _fetch_recipe_bundle(conn, recipe_id)
+        pdf_path = write_recipe_pdf(recipe, ingredients, steps, crops)
+        return FileResponse(pdf_path, filename=f"{recipe_id}_recipe.pdf", media_type="application/pdf")
+
+
+@app.get("/api/recipes/{recipe_id}/export/docx")
+def export_recipe_docx(recipe_id: str):
+    with get_db() as conn:
+        recipe, ingredients, steps, _, crops, _ = _fetch_recipe_bundle(conn, recipe_id)
+        docx_path = write_recipe_docx(recipe, ingredients, steps, crops)
+        return FileResponse(
+            docx_path,
+            filename=f"{recipe_id}_recipe.docx",
+            media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        )
+
+
 @app.get("/api/recipes/{recipe_id}/export/zip")
 def export_recipe_zip(recipe_id: str, crops_only: bool = False):
     with get_db() as conn:
         bundle = _fetch_recipe_bundle(conn, recipe_id)
         write_recipe_json(*bundle)
+        if not crops_only:
+            write_recipe_visual_exports(*bundle)
     zip_path = build_recipe_zip(recipe_id, crops_only=crops_only)
     return FileResponse(zip_path, filename=zip_path.name, media_type="application/zip")
 
@@ -1181,6 +1228,9 @@ def export_all_recipes_zip():
         if not ids:
             raise HTTPException(status_code=404, detail="No recipes available to export.")
         bundles = [_fetch_recipe_bundle(conn, rid) for rid in ids]
+        for b in bundles:
+            write_recipe_json(*b)
+            write_recipe_visual_exports(*b)
         zip_path = build_combined_zip(bundles, combined_name="All Recipes Unified Dataset", category="All")
     return FileResponse(zip_path, filename="all_recipes_dataset.zip", media_type="application/zip")
 

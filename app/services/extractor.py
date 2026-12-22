@@ -208,8 +208,10 @@ def _classify_and_format_table(raw_rows: List[List]) -> List[str]:
             unit_val = row[unit_idx] if (unit_idx is not None and unit_idx < len(row)) else ""
             time_val = row[time_idx] if (time_idx is not None and time_idx < len(row)) else ""
             if ing_name and not ing_name.rstrip().endswith(":"):
-                combined_qty = f"{qty_val} {unit_val}".strip()
-                out_ings.append(f"{ing_name} — {combined_qty}".strip(" —") if combined_qty else ing_name)
+                if unit_idx is not None:
+                    out_ings.append(f"[ING_ROW]\t{ing_name}\t{qty_val}\t{unit_val}")
+                else:
+                    out_ings.append(f"{ing_name} — {qty_val}".strip(" —") if qty_val else ing_name)
             if time_val:
                 out_ings.append(f"[ING_TIME] {time_val}")
         else:
@@ -222,8 +224,10 @@ def _classify_and_format_table(raw_rows: List[List]) -> List[str]:
                 if re.search(r"\b(?:min|mins|minute|minutes|sec|secs|second|seconds|hr|hrs|hour|hours)\b", cells[-1], re.I):
                     out_ings.append(f"[ING_TIME] {cells[-1]}")
                     cells = cells[:-1]
-            if len(cells) >= 2:
-                out_ings.append(f"{cells[0]} — {' '.join(cells[1:])}")
+            if len(cells) >= 3:
+                out_ings.append(f"[ING_ROW]\t{cells[0]}\t{cells[1]}\t{' '.join(cells[2:])}")
+            elif len(cells) == 2:
+                out_ings.append(f"{cells[0]} — {cells[1]}")
             else:
                 out_ings.append(cells[0])
 
@@ -337,8 +341,14 @@ def _extract_docx(file_path: Path) -> str:
                 style_name = (para.style.name or "").lower() if para.style else ""
                 is_heading = style_name in ("title", "heading 1")
                 is_section_kw = bool(
-                    re.match(r"^(?:ingredients?|instructions?|steps?|method|step\s*\d+)\b", t, re.I)
+                    re.match(
+                        r"^(?:ingredients?|instructions?|steps?|method|step\s*\d+|2d\s*scaling|image[\-\s]*sheet|production\s+notes?)\b",
+                        t,
+                        re.I,
+                    )
                 )
+                if re.match(r"^recipe\s*name\s*[:\-—]", t, re.I):
+                    first_heading_emitted = True
                 if is_heading and not first_heading_emitted and not is_section_kw and ":" not in t and "—" not in t:
                     lines.append(f"Recipe name: {t}")
                     first_heading_emitted = True
@@ -357,6 +367,14 @@ def _split_quantity_unit(qty_raw: str) -> Tuple[str, str]:
     if not qty_raw or qty_raw in ("-", "—", "–", "N/A", "n/a"):
         return "", ""
     parts = qty_raw.split()
+    # Handle "½ teaspoon, or to taste" or "¼ teaspoon (optional)" where unit word appears after numeric/fraction qty
+    if len(parts) >= 2 and re.fullmatch(r"[\d\./½¼¾⅓⅔–\-]+", parts[0]):
+        second_clean = parts[1].lower().strip(".,():;")
+        if second_clean in UNIT_WORDS:
+            return parts[0], " ".join(parts[1:]).strip()
+    # Handle "as needed for deep-frying" / "to taste ..."
+    if len(parts) >= 3 and f"{parts[0]} {parts[1]}".lower() in ("as needed", "to taste", "as required"):
+        return f"{parts[0]} {parts[1]}", " ".join(parts[2:]).strip()
     if len(parts) >= 2 and parts[-1].lower().rstrip(".,") in UNIT_WORDS:
         return " ".join(parts[:-1]).strip(), parts[-1].strip()
     # Handle attached unit like "200g" or "100ml"
@@ -454,7 +472,15 @@ INSTRUCTIONS_HEADER_RE = re.compile(
 NON_INGREDIENT_LINE_RE = re.compile(
     r"^(?:2d\s*scaling|total\s*(?:panels?|steps?|time)|suggested\s*grid|sheet\s*dimensions?|panels?\s*per\s*sheet|"
     r"image\s*sheets?|prompt\s*type|servings?|serves|yield|prep\s*note|notes?|tips?|equipment|utensils|"
-    r"nutrition|storage|word\s*/\s*text\s*recipe|use\s+this\s+exact\s+structure|---\s*section)\b",
+    r"nutrition|storage|word\s*/\s*text\s*recipe|use\s+this\s+exact\s+structure|---\s*section|"
+    r"image[\-\s]*sheet\s+production\s+notes?|production\s+notes?|panel\s+mapping)\b",
+    re.IGNORECASE,
+)
+
+TRAILING_NOTES_HEADER_RE = re.compile(
+    r"^(?:image[\-\s]*sheet\s+(?:production|generation|conversion)?\s*notes?|image\s+(?:production|generation|conversion|sheet)\s+notes?|"
+    r"visual\s+(?:production|sheet)\s+notes?|production\s+notes?|2d\s+scaling\s+(?:notes?|summary|target)|"
+    r"chef(?:'s)?\s+(?:notes?|tips?)|recipe\s+notes?|storage\s+(?:notes?|tips?)|serving\s+suggestions?|nutrition(?:\s+information)?)\s*[:\-—]?$",
     re.IGNORECASE,
 )
 
@@ -504,6 +530,16 @@ def parse_recipe_text(raw_text: str, fallback_name: str = "Untitled Recipe") -> 
             continue
         if line.startswith("[ING_TIME]"):
             ing_table_time_seconds += _extract_duration_seconds(line[10:])
+            continue
+        if line.startswith("[ING_ROW]\t"):
+            cols_raw = line.split("\t")
+            ing_name = cols_raw[1].strip() if len(cols_raw) > 1 else ""
+            qty_val = cols_raw[2].strip() if len(cols_raw) > 2 else ""
+            unit_val = cols_raw[3].strip() if len(cols_raw) > 3 else ""
+            if ing_name:
+                if not unit_val and qty_val:
+                    qty_val, unit_val = _split_quantity_unit(qty_val)
+                ingredients.append({"name": ing_name, "quantity": qty_val, "unit": unit_val})
             continue
 
         # Recipe name line
@@ -555,6 +591,13 @@ def parse_recipe_text(raw_text: str, fallback_name: str = "Untitled Recipe") -> 
         if not in_table_ingredients and INSTRUCTIONS_HEADER_RE.match(low):
             flush_step()
             mode = "steps"
+            current_section = None
+            continue
+
+        # Trailing production/chef/nutrition notes after steps must flush current step and not pollute it
+        if not in_table_ingredients and TRAILING_NOTES_HEADER_RE.match(low):
+            flush_step()
+            mode = "footer"
             current_section = None
             continue
 
