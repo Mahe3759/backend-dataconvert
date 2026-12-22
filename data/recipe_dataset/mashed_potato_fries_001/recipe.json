@@ -1,0 +1,531 @@
+{
+  "recipe_id": "mashed_potato_fries_001",
+  "slug": "mashed_potato_fries",
+  "name": "Mashed Potato Fries",
+  "category": "Snack",
+  "status": "verified",
+  "text_approved": true,
+  "total_time_seconds": 2400,
+  "total_time_formatted": "40m",
+  "total_steps": 9,
+  "total_ingredients": 9,
+  "expected_images": 27,
+  "source_document": "source_documents/mashed_potato_fries_recipe_9_steps.docx",
+  "source_sheets": {
+    "avoid": {
+      "path": "source_sheets/avoid_sheet.png",
+      "width": 1024,
+      "height": 1024,
+      "cols": 3,
+      "rows": 3
+    },
+    "goal": {
+      "path": "source_sheets/goal_sheet.png",
+      "width": 1254,
+      "height": 1254,
+      "cols": 3,
+      "rows": 3
+    },
+    "original": {
+      "path": "source_sheets/original_sheet.png",
+      "width": 1254,
+      "height": 1254,
+      "cols": 3,
+      "rows": 3
+    }
+  },
+  "ingredients": [
+    {
+      "name": "Potatoes",
+      "quantity": "4",
+      "unit": "medium"
+    },
+    {
+      "name": "Cornflour",
+      "quantity": "4",
+      "unit": "tablespoons (approx.; add gradually)"
+    },
+    {
+      "name": "Rice flour",
+      "quantity": "2",
+      "unit": "tablespoons"
+    },
+    {
+      "name": "Salt",
+      "quantity": "½",
+      "unit": "teaspoon, or to taste"
+    },
+    {
+      "name": "Red chilli powder",
+      "quantity": "½",
+      "unit": "teaspoon"
+    },
+    {
+      "name": "Black pepper",
+      "quantity": "¼",
+      "unit": "teaspoon"
+    },
+    {
+      "name": "Garlic powder",
+      "quantity": "½",
+      "unit": "teaspoon"
+    },
+    {
+      "name": "Coriander leaves",
+      "quantity": "2",
+      "unit": "tablespoons, finely chopped"
+    },
+    {
+      "name": "Oil",
+      "quantity": "As needed",
+      "unit": "for deep-frying"
+    }
+  ],
+  "steps": [
+    {
+      "step_id": "mashed_potato_fries_001_step_01",
+      "step_number": 1,
+      "title": "Wash and prepare potatoes",
+      "duration_seconds": 120,
+      "duration_formatted": "2m",
+      "goal": "Potatoes are clean and free from visible dirt.",
+      "avoid": "Avoid using damaged potatoes or skipping the wash.",
+      "original_process": "Wash the potatoes under clean running water.\nScrub gently and drain.",
+      "images": {
+        "goal": {
+          "path": "goal/step_01.jpg",
+          "width": 392,
+          "height": 392,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.01,
+            "y": 0.01,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        },
+        "avoid": {
+          "path": "avoid/step_01.jpg",
+          "width": 321,
+          "height": 321,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.01,
+            "y": 0.01,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        },
+        "original": {
+          "path": "original/step_01.jpg",
+          "width": 392,
+          "height": 392,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.01,
+            "y": 0.01,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        }
+      }
+    },
+    {
+      "step_id": "mashed_potato_fries_001_step_02",
+      "step_number": 2,
+      "title": "Peel, cut and boil",
+      "duration_seconds": 900,
+      "duration_formatted": "15m",
+      "goal": "Potato pieces are evenly cooked and soft enough for mashing.",
+      "avoid": "Avoid unevenly large pieces or overcooking until waterlogged.",
+      "original_process": "Peel the potatoes and cut them into similar-sized chunks.\nBoil until a fork passes through easily, then drain thoroughly.",
+      "images": {
+        "goal": {
+          "path": "goal/step_02.jpg",
+          "width": 393,
+          "height": 392,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.3433,
+            "y": 0.01,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        },
+        "avoid": {
+          "path": "avoid/step_02.jpg",
+          "width": 320,
+          "height": 321,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.3433,
+            "y": 0.01,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        },
+        "original": {
+          "path": "original/step_02.jpg",
+          "width": 393,
+          "height": 392,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.3433,
+            "y": 0.01,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        }
+      }
+    },
+    {
+      "step_id": "mashed_potato_fries_001_step_03",
+      "step_number": 3,
+      "title": "Mash and remove excess moisture",
+      "duration_seconds": 180,
+      "duration_formatted": "3m",
+      "goal": "A smooth mash with no large lumps and little surface moisture.",
+      "avoid": "Avoid leaving lumps or mixing while the potatoes are watery.",
+      "original_process": "Mash the drained potatoes while warm.\nLet steam escape briefly so excess moisture can evaporate.",
+      "images": {
+        "goal": {
+          "path": "goal/step_03.jpg",
+          "width": 392,
+          "height": 392,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.6767,
+            "y": 0.01,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        },
+        "avoid": {
+          "path": "avoid/step_03.jpg",
+          "width": 321,
+          "height": 321,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.6767,
+            "y": 0.01,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        },
+        "original": {
+          "path": "original/step_03.jpg",
+          "width": 392,
+          "height": 392,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.6767,
+            "y": 0.01,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        }
+      }
+    },
+    {
+      "step_id": "mashed_potato_fries_001_step_04",
+      "step_number": 4,
+      "title": "Mix in flour and seasoning",
+      "duration_seconds": 180,
+      "duration_formatted": "3m",
+      "goal": "A uniformly seasoned mixture that begins to hold together.",
+      "avoid": "Avoid adding all the flour at once; too much can make fries dense.",
+      "original_process": "Add cornflour, rice flour, salt, chilli powder, pepper and garlic powder.\nMix in chopped coriander and combine evenly; add cornflour gradually only if needed.",
+      "images": {
+        "goal": {
+          "path": "goal/step_04.jpg",
+          "width": 392,
+          "height": 393,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.01,
+            "y": 0.3433,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        },
+        "avoid": {
+          "path": "avoid/step_04.jpg",
+          "width": 321,
+          "height": 320,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.01,
+            "y": 0.3433,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        },
+        "original": {
+          "path": "original/step_04.jpg",
+          "width": 392,
+          "height": 393,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.01,
+            "y": 0.3433,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        }
+      }
+    },
+    {
+      "step_id": "mashed_potato_fries_001_step_05",
+      "step_number": 5,
+      "title": "Form the potato dough",
+      "duration_seconds": 120,
+      "duration_formatted": "2m",
+      "goal": "Soft dough holds together and can be shaped without sticking excessively.",
+      "avoid": "Avoid making the dough too wet, crumbly or overly stiff.",
+      "original_process": "Bring the mixture together and knead gently.\nIf sticky, add a little cornflour; do not add water unless absolutely necessary.",
+      "images": {
+        "goal": {
+          "path": "goal/step_05.jpg",
+          "width": 393,
+          "height": 393,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.3433,
+            "y": 0.3433,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        },
+        "avoid": {
+          "path": "avoid/step_05.jpg",
+          "width": 320,
+          "height": 320,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.3433,
+            "y": 0.3433,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        },
+        "original": {
+          "path": "original/step_05.jpg",
+          "width": 393,
+          "height": 393,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.3433,
+            "y": 0.3433,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        }
+      }
+    },
+    {
+      "step_id": "mashed_potato_fries_001_step_06",
+      "step_number": 6,
+      "title": "Shape and cut fries",
+      "duration_seconds": 300,
+      "duration_formatted": "5m",
+      "goal": "Uniform finger-shaped pieces with similar thickness.",
+      "avoid": "Avoid very thin, uneven or cracked pieces.",
+      "original_process": "Roll portions of dough into even ropes on a clean surface.\nCut into equal-length fries and place them apart on a tray.",
+      "images": {
+        "goal": {
+          "path": "goal/step_06.jpg",
+          "width": 392,
+          "height": 393,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.6767,
+            "y": 0.3433,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        },
+        "avoid": {
+          "path": "avoid/step_06.jpg",
+          "width": 321,
+          "height": 320,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.6767,
+            "y": 0.3433,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        },
+        "original": {
+          "path": "original/step_06.jpg",
+          "width": 392,
+          "height": 393,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.6767,
+            "y": 0.3433,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        }
+      }
+    },
+    {
+      "step_id": "mashed_potato_fries_001_step_07",
+      "step_number": 7,
+      "title": "Heat oil and fry in batches",
+      "duration_seconds": 240,
+      "duration_formatted": "4m",
+      "goal": "Fries are set, crisp outside and golden; the centres are hot and cooked.",
+      "avoid": "Avoid overcrowding, wet fries or oil that is smoking hot.",
+      "original_process": "Heat oil to approximately 170–175°C in a deep, sturdy pan.\nLower in a few fries carefully and fry in batches, turning gently until golden.",
+      "images": {
+        "goal": {
+          "path": "goal/step_07.jpg",
+          "width": 392,
+          "height": 392,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.01,
+            "y": 0.6767,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        },
+        "avoid": {
+          "path": "avoid/step_07.jpg",
+          "width": 321,
+          "height": 321,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.01,
+            "y": 0.6767,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        },
+        "original": {
+          "path": "original/step_07.jpg",
+          "width": 392,
+          "height": 392,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.01,
+            "y": 0.6767,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        }
+      }
+    },
+    {
+      "step_id": "mashed_potato_fries_001_step_08",
+      "step_number": 8,
+      "title": "Drain and cool briefly",
+      "duration_seconds": 120,
+      "duration_formatted": "2m",
+      "goal": "Excess oil drains away and the fries stay crisp.",
+      "avoid": "Avoid piling hot fries or covering them while steaming.",
+      "original_process": "Lift fries out with a slotted spoon and drain over the pan briefly.\nSpread in a single layer on a wire rack or paper towel.",
+      "images": {
+        "goal": {
+          "path": "goal/step_08.jpg",
+          "width": 393,
+          "height": 392,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.3433,
+            "y": 0.6767,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        },
+        "avoid": {
+          "path": "avoid/step_08.jpg",
+          "width": 320,
+          "height": 321,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.3433,
+            "y": 0.6767,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        },
+        "original": {
+          "path": "original/step_08.jpg",
+          "width": 393,
+          "height": 392,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.3433,
+            "y": 0.6767,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        }
+      }
+    },
+    {
+      "step_id": "mashed_potato_fries_001_step_09",
+      "step_number": 9,
+      "title": "Season and serve",
+      "duration_seconds": 120,
+      "duration_formatted": "2m",
+      "goal": "Hot, crisp mashed potato fries are ready to serve.",
+      "avoid": "Avoid sealing or covering fries while hot, as trapped steam softens them.",
+      "original_process": "Taste and add a little extra seasoning if needed.\nServe warm with ketchup or a preferred dip.",
+      "images": {
+        "goal": {
+          "path": "goal/step_09.jpg",
+          "width": 392,
+          "height": 392,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.6767,
+            "y": 0.6767,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        },
+        "avoid": {
+          "path": "avoid/step_09.jpg",
+          "width": 321,
+          "height": 321,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.6767,
+            "y": 0.6767,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        },
+        "original": {
+          "path": "original/step_09.jpg",
+          "width": 392,
+          "height": 392,
+          "confirmed": true,
+          "crop_coordinates": {
+            "x": 0.6767,
+            "y": 0.6767,
+            "width": 0.3133,
+            "height": 0.3133
+          }
+        }
+      }
+    }
+  ],
+  "verification": {
+    "id": 22,
+    "recipe_id": "mashed_potato_fries_001",
+    "text_approved": 1,
+    "ingredients_verified": 1,
+    "sheets_uploaded": 1,
+    "all_panels_mapped": 1,
+    "no_duplicates_confirmed": 1,
+    "notes": "done\n",
+    "verified_at": "2026-12-22T08:11:37.689499+00:00"
+  },
+  "created_at": "2026-12-22T08:04:58.730650+00:00",
+  "updated_at": "2026-12-22T08:11:37.689499+00:00"
+}

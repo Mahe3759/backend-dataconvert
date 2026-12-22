@@ -1,0 +1,192 @@
+{
+  "recipe_id": "chitrannam_001",
+  "slug": "chitrannam",
+  "name": "Chitrannam",
+  "category": "Rice Dishes",
+  "status": "draft",
+  "text_approved": true,
+  "total_time_seconds": 900,
+  "total_time_formatted": "15m",
+  "total_steps": 8,
+  "total_ingredients": 10,
+  "expected_images": 24,
+  "source_document": "source_documents/chitrannam_recipe.docx",
+  "source_sheets": {},
+  "ingredients": [
+    {
+      "name": "Cooked rice (cooled)",
+      "quantity": "3",
+      "unit": "cups"
+    },
+    {
+      "name": "Lemon juice",
+      "quantity": "3",
+      "unit": "tbsp"
+    },
+    {
+      "name": "Oil",
+      "quantity": "2",
+      "unit": "tbsp"
+    },
+    {
+      "name": "Peanuts",
+      "quantity": "3",
+      "unit": "tbsp"
+    },
+    {
+      "name": "Mustard seeds",
+      "quantity": "1",
+      "unit": "tsp"
+    },
+    {
+      "name": "Chana dal",
+      "quantity": "1",
+      "unit": "tbsp"
+    },
+    {
+      "name": "Turmeric powder",
+      "quantity": "½",
+      "unit": "tsp"
+    },
+    {
+      "name": "Green chillies",
+      "quantity": "3",
+      "unit": "pieces"
+    },
+    {
+      "name": "Curry leaves",
+      "quantity": "10",
+      "unit": "leaves"
+    },
+    {
+      "name": "Salt",
+      "quantity": "1",
+      "unit": "tsp"
+    }
+  ],
+  "steps": [
+    {
+      "step_id": "chitrannam_001_step_01",
+      "step_number": 1,
+      "title": "Cool Cooked Rice",
+      "duration_seconds": 600,
+      "duration_formatted": "10m",
+      "goal": "Rice grains are separate, firm, and cooled slightly.",
+      "avoid": "Do not use mushy or steaming hot rice.",
+      "original_process": "Spread cooked rice on a wide plate.\nDrizzle 1 tsp oil and cool for 10 minutes.",
+      "images": {
+        "goal": null,
+        "avoid": null,
+        "original": null
+      }
+    },
+    {
+      "step_id": "chitrannam_001_step_02",
+      "step_number": 2,
+      "title": "Extract Fresh Lemon Juice",
+      "duration_seconds": 0,
+      "duration_formatted": "0s",
+      "goal": "Smooth seedless lemon juice ready in a bowl.",
+      "avoid": "Do not leave bitter lemon seeds in juice.",
+      "original_process": "Cut lemons, squeeze 3 tbsp juice, and strain out seeds.",
+      "images": {
+        "goal": null,
+        "avoid": null,
+        "original": null
+      }
+    },
+    {
+      "step_id": "chitrannam_001_step_03",
+      "step_number": 3,
+      "title": "Roast Peanuts Crisp",
+      "duration_seconds": 0,
+      "duration_formatted": "0s",
+      "goal": "Peanuts are crunchy and light golden brown.",
+      "avoid": "Do not char peanuts black.",
+      "original_process": "Heat 2 tbsp oil on medium-low flame.\nFry peanuts until crisp and aromatic.",
+      "images": {
+        "goal": null,
+        "avoid": null,
+        "original": null
+      }
+    },
+    {
+      "step_id": "chitrannam_001_step_04",
+      "step_number": 4,
+      "title": "Pop Mustard & Toast Dals",
+      "duration_seconds": 0,
+      "duration_formatted": "0s",
+      "goal": "Mustard pops and chana dal turns golden crisp.",
+      "avoid": "Do not burn dal before adding aromatics.",
+      "original_process": "Add mustard seeds and chana dal to the same oil.\nStir until golden.",
+      "images": {
+        "goal": null,
+        "avoid": null,
+        "original": null
+      }
+    },
+    {
+      "step_id": "chitrannam_001_step_05",
+      "step_number": 5,
+      "title": "Saute Chillies & Curry Leaves",
+      "duration_seconds": 20,
+      "duration_formatted": "20s",
+      "goal": "Curry leaves crisp without losing green colour.",
+      "avoid": "Do not scorch chillies.",
+      "original_process": "Add slit green chillies, curry leaves, and a pinch of hing.\nSaute 20 seconds.",
+      "images": {
+        "goal": null,
+        "avoid": null,
+        "original": null
+      }
+    },
+    {
+      "step_id": "chitrannam_001_step_06",
+      "step_number": 6,
+      "title": "Bloom Turmeric Off Heat",
+      "duration_seconds": 10,
+      "duration_formatted": "10s",
+      "goal": "Bright golden turmeric oil without raw smell.",
+      "avoid": "Do not fry turmeric on high flame.",
+      "original_process": "Turn flame to lowest, add turmeric powder and salt.\nSwirl for 10 seconds.",
+      "images": {
+        "goal": null,
+        "avoid": null,
+        "original": null
+      }
+    },
+    {
+      "step_id": "chitrannam_001_step_07",
+      "step_number": 7,
+      "title": "Toss Rice Gently",
+      "duration_seconds": 0,
+      "duration_formatted": "0s",
+      "goal": "Every grain evenly coated in bright yellow tempering.",
+      "avoid": "Do not break rice grains by rough stirring.",
+      "original_process": "Add tempering over cooled rice.\nFold gently from the bottom.",
+      "images": {
+        "goal": null,
+        "avoid": null,
+        "original": null
+      }
+    },
+    {
+      "step_id": "chitrannam_001_step_08",
+      "step_number": 8,
+      "title": "Fold Lemon Juice & Rest",
+      "duration_seconds": 300,
+      "duration_formatted": "5m",
+      "goal": "Balanced tangy aroma with glossy separate grains.",
+      "avoid": "Do not pour lemon juice onto direct boiling oil.",
+      "original_process": "Pour lemon juice over lukewarm rice.\nFold gently, rest 5 minutes, and serve.",
+      "images": {
+        "goal": null,
+        "avoid": null,
+        "original": null
+      }
+    }
+  ],
+  "verification": null,
+  "created_at": "2026-12-19T16:43:40.930263+00:00",
+  "updated_at": "2026-12-19T16:43:40.930263+00:00"
+}
